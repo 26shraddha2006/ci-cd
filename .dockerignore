@@ -24,9 +24,9 @@ docker-compose.yml
 README.md
 docs/
 
-# Test files — already run in builder stage
-tests/
-*.test.js
+# Test files - we need these in the builder stage to run tests
+# tests/
+# *.test.js
 
 # Environment files — secrets should never be in images
 .env
