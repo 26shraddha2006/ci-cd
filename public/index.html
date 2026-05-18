@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevOps Web App Dashboard — CI/CD Pipeline monitoring and health check">
+  <title>DevOps Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__badge"><span class="pulse"></span> System Online</div>
+      <h1 class="header__title">DevOps Dashboard</h1>
+      <p class="header__subtitle">Real-time monitoring for your CI/CD pipeline and application health</p>
+    </header>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-chip"><span class="dot dot--green"></span><span id="statusText">Healthy</span></div>
+      <div class="status-chip"><span class="dot dot--blue"></span><span id="envText">Loading...</span></div>
+      <div class="status-chip"><span class="dot dot--purple"></span><span id="versionText">v1.0.0</span></div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard">
+      <!-- Health Card -->
+      <div class="card card--health" id="healthCard">
+        <div class="card__header">
+          <div class="card__icon card__icon--health">💚</div>
+          <div><div class="card__title">Health Check</div><div class="card__description">Real-time application status</div></div>
+        </div>
+        <div class="health-grid">
+          <div class="health-item">
+            <div class="health-item__label">Status</div>
+            <div class="health-item__value val--healthy" id="healthStatus">●  Healthy</div>
+          </div>
+          <div class="health-item">
+            <div class="health-item__label">Uptime</div>
+            <div class="health-item__value val--cyan" id="healthUptime">—</div>
+          </div>
+          <div class="health-item">
+            <div class="health-item__label">Last Checked</div>
+            <div class="health-item__value val--purple" id="healthTimestamp">—</div>
+          </div>
+          <div class="health-item">
+            <div class="health-item__label">Memory</div>
+            <div class="health-item__value val--amber" id="healthMemory">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Card -->
+      <div class="card card--info" id="infoCard">
+        <div class="card__header">
+          <div class="card__icon card__icon--info">ℹ️</div>
+          <div><div class="card__title">App Info</div><div class="card__description">Application metadata</div></div>
+        </div>
+        <div class="info-list">
+          <div class="info-row"><span class="info-row__key">App Name</span><span class="info-row__value" id="infoApp">—</span></div>
+          <div class="info-row"><span class="info-row__key">Version</span><span class="info-row__value" id="infoVersion">—</span></div>
+          <div class="info-row"><span class="info-row__key">Environment</span><span class="info-row__value" id="infoEnv">—</span></div>
+          <div class="info-row"><span class="info-row__key">Node.js</span><span class="info-row__value" id="infoNode">—</span></div>
+        </div>
+      </div>
+
+      <!-- Endpoints Card -->
+      <div class="card card--endpoints">
+        <div class="card__header">
+          <div class="card__icon card__icon--endpoints">🔗</div>
+          <div><div class="card__title">API Endpoints</div><div class="card__description">Available routes</div></div>
+        </div>
+        <div class="endpoints-list">
+          <a href="/" class="endpoint"><span class="endpoint__method">GET</span><span class="endpoint__path">/</span><span class="endpoint__desc">Dashboard</span></a>
+          <a href="/health" class="endpoint"><span class="endpoint__method">GET</span><span class="endpoint__path">/health</span><span class="endpoint__desc">Health check</span></a>
+          <a href="/info" class="endpoint"><span class="endpoint__method">GET</span><span class="endpoint__path">/info</span><span class="endpoint__desc">App metadata</span></a>
+        </div>
+      </div>
+
+      <!-- Pipeline Card -->
+      <div class="card card--pipeline">
+        <div class="card__header">
+          <div class="card__icon card__icon--pipeline">⚙️</div>
+          <div><div class="card__title">CI/CD Pipeline</div><div class="card__description">GitHub Actions workflow</div></div>
+        </div>
+        <div class="pipeline">
+          <div class="pipeline-step"><div class="step-num step-num--1">1</div><span class="step-text">📥 Push code to GitHub</span><div class="step-connector"></div></div>
+          <div class="pipeline-step"><div class="step-num step-num--2">2</div><span class="step-text">🧪 Run automated tests</span><div class="step-connector"></div></div>
+          <div class="pipeline-step"><div class="step-num step-num--3">3</div><span class="step-text">🐳 Build Docker image</span><div class="step-connector"></div></div>
+          <div class="pipeline-step"><div class="step-num step-num--4">4</div><span class="step-text">🚀 Deploy to production</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="tech-stack">
+      <div class="tech-grid">
+        <div class="tech-item"><span class="tech-item__icon">🟢</span><span class="tech-item__name">Node.js</span><span class="tech-item__role">Runtime</span></div>
+        <div class="tech-item"><span class="tech-item__icon">⚡</span><span class="tech-item__name">Express</span><span class="tech-item__role">Framework</span></div>
+        <div class="tech-item"><span class="tech-item__icon">🐳</span><span class="tech-item__name">Docker</span><span class="tech-item__role">Container</span></div>
+        <div class="tech-item"><span class="tech-item__icon">🔄</span><span class="tech-item__name">GitHub Actions</span><span class="tech-item__role">CI/CD</span></div>
+        <div class="tech-item"><span class="tech-item__icon">🧪</span><span class="tech-item__name">Jest</span><span class="tech-item__role">Testing</span></div>
+        <div class="tech-item"><span class="tech-item__icon">☁️</span><span class="tech-item__name">AWS EC2</span><span class="tech-item__role">Deploy</span></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>Built with ❤️ for learning DevOps &bull; <a href="https://github.com">View on GitHub</a></p>
+    </footer>
+  </div>
+
+  <script>
+    async function fetchHealth() {
+      try {
+        const res = await fetch('/health');
+        const data = await res.json();
+        document.getElementById('healthStatus').textContent = '●  ' + (data.status || 'unknown');
+        document.getElementById('healthUptime').textContent = formatUptime(data.uptime);
+        document.getElementById('healthTimestamp').textContent = new Date(data.timestamp).toLocaleTimeString();
+        document.getElementById('healthMemory').textContent = data.memoryUsage || '—';
+        document.getElementById('statusText').textContent = data.status === 'healthy' ? 'Healthy' : 'Degraded';
+      } catch { document.getElementById('healthStatus').textContent = '●  Offline'; }
+    }
+
+    async function fetchInfo() {
+      try {
+        const res = await fetch('/info');
+        const data = await res.json();
+        document.getElementById('infoApp').textContent = data.app;
+        document.getElementById('infoVersion').textContent = data.version;
+        document.getElementById('infoEnv').textContent = data.environment;
+        document.getElementById('infoNode').textContent = data.nodeVersion;
+        document.getElementById('envText').textContent = data.environment;
+        document.getElementById('versionText').textContent = 'v' + data.version;
+      } catch {}
+    }
+
+    function formatUptime(seconds) {
+      if (!seconds) return '—';
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = Math.floor(seconds % 60);
+      if (h > 0) return h + 'h ' + m + 'm ' + s + 's';
+      if (m > 0) return m + 'm ' + s + 's';
+      return s + 's';
+    }
+
+    fetchHealth();
+    fetchInfo();
+    setInterval(fetchHealth, 5000);
+  </script>
+</body>
+</html>

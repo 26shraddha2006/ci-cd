@@ -1,0 +1,40 @@
+# Dependencies — will be installed fresh inside the container
+node_modules
+
+# Git files — not needed in the container
+.git
+.gitignore
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files — prevent recursive builds
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentation — not needed at runtime
+README.md
+docs/
+
+# Test files — already run in builder stage
+tests/
+*.test.js
+
+# Environment files — secrets should never be in images
+.env
+.env.*
+
+# CI/CD config
+.github/
+
+# Logs
+*.log
+npm-debug.log*
