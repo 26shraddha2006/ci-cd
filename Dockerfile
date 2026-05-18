@@ -39,6 +39,7 @@ RUN npm ci --only=production && npm cache clean --force
 
 # Copy application source code from builder stage
 COPY --from=builder /app/src ./src
+COPY --from=builder /app/public ./public
 
 # Change ownership to non-root user
 RUN chown -R appuser:appgroup /app
